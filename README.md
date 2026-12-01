@@ -149,13 +149,10 @@ Rebuilding from the raw CSVs reproduces the committed processed data and every f
 
 ### Data sources
 
-The pipeline starts from the committed raw files. The code that collected them is not part of this repository.
+The pipeline starts from the committed raw files. The scraping code is not part of this repository.
 
-- `data/raw/championship_raw.csv`: Big West Championship results, 2019–2026. Source: _TODO (site and date scraped)_.
-- `data/raw/regular_season_raw.csv`: regular-season marks for Big West athletes. Source: _TODO (site and date scraped)_.
-- `data/processed/bigwest_roster.csv`: athlete-by-year school and gender. Source: _TODO (how it was built)_.
+- `data/raw/championship_raw.csv`: Big West Championship results, 2019–2026. Source: scraped https://www.tfrrs.org/ with https://parse.bot/.
+- `data/raw/regular_season_raw.csv`: regular-season marks for Big West athletes. Source: scraped https://www.tfrrs.org/ with https://parse.bot/.
+- `data/processed/bigwest_roster.csv`: athlete-by-year school and gender. Source: scraped https://www.tfrrs.org/ with https://parse.bot/.
 - `data/processed/meet_venues.csv`: indoor/outdoor venue per meet, labeled by hand.
 
-
-## Known issues / TODO
-- **Data sources:** fill in the TODOs under *Data sources* above.
