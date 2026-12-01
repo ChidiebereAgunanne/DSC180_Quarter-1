@@ -38,6 +38,16 @@ Averaged over 14 championships (7 seasons × men/women). Source: `notebooks/out/
 
 **For recruiting:** the method is reliable enough to estimate a recruit's contribution at the team level. A recruit's points in a single event should be read as approximate, especially near 8th place.
 
+## Contribution statement
+
+**Human contributions:** I chose the research question and approach, collected all raw data by scraping [TFRRS](https://www.tfrrs.org/) with [parse.bot](https://parse.bot/), and wrote the data-cleaning notebooks (`big_west_scraping.ipynb` and `athete_profiles.ipynb`), including the hand-verified list of bad marks. I also decided which methods, metrics and findings to report, and directed and reviewed the AI work described below.
+
+**AI contributions:**
+- AI tools helped write code in the main analysis notebook, `season_best_replication.ipynb`.
+- AI tools helped draft and edit the README text.
+- AI created `data/processed/meet_venues.csv`, which labels each meet as indoor or outdoor, because venue type could not be scraped from TFRRS.
+- Claude Code checked that the project is reproducible by re-running every notebook and comparing the outputs with the committed ones. It also fixed a wrong output path in `athete_profiles.ipynb`, added `requirements.txt` and `run.py`, updated the replication and data-source sections of this README, and removed stray system files from git.
+
 ## Repository structure
 
 ```
@@ -50,7 +60,7 @@ Averaged over 14 championships (7 seasons × men/women). Source: `notebooks/out/
 │       ├── bigwest_2019_2026_results.csv # cleaned championship results (one final place per athlete-event)
 │       ├── bigwest_roster.csv            # athlete_id, year, school, gender
 │       ├── regular_season.csv            # cleaned regular-season marks (2019+, Jan–May, pre-championship)
-│       └── meet_venues.csv               # hand-labeled indoor/outdoor venue per meet
+│       └── meet_venues.csv               # indoor/outdoor venue per meet (AI-labeled)
 ├── notebooks/
 │   ├── data_scraping/
 │   │   ├── big_west_scraping.ipynb       # cleans championship results -> bigwest_2019_2026_results.csv
@@ -165,5 +175,5 @@ The pipeline starts from the committed raw files. The scraping code is not part 
 - `data/raw/championship_raw.csv`: Big West Championship results, 2019–2026. Source: scraped https://www.tfrrs.org/ with https://parse.bot/.
 - `data/raw/regular_season_raw.csv`: regular-season marks for Big West athletes. Source: scraped https://www.tfrrs.org/ with https://parse.bot/.
 - `data/processed/bigwest_roster.csv`: athlete-by-year school and gender. Source: scraped https://www.tfrrs.org/ with https://parse.bot/.
-- `data/processed/meet_venues.csv`: indoor/outdoor venue per meet, labeled by hand.
+- `data/processed/meet_venues.csv`: indoor/outdoor venue per meet, created with AI assistance because venue type is not available on TFRRS (see Contribution statement).
 
