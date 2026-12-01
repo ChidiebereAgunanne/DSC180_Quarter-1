@@ -118,14 +118,14 @@ Averaged over 14 championships (7 seasons × men/women). Source: `notebooks/out/
 
 ### Requirements
 
-- Python 3.10+ (the notebooks were last run on Python 3.14)
-- `pandas`, `numpy`, `scipy`, `matplotlib`, `jupyter`
+- Python 3.10+ (reproducibility was verified on Python 3.12.9)
+- Packages pinned in `requirements.txt`: `pandas`, `numpy`, `scipy`, `matplotlib`, `requests`, `jupyter`
 
 ```bash
 git clone https://github.com/ChidiebereAgunanne/DSC180_Quarter-1.git
 cd DSC180_Quarter-1
 python -m venv .venv && source .venv/bin/activate
-pip install pandas numpy scipy matplotlib jupyter
+pip install -r requirements.txt
 ```
 
 ### Reproduce the main results (recommended)
@@ -145,6 +145,17 @@ Run it from inside `notebooks/`, because paths are relative (`../data/processed/
 2. Run `notebooks/data_scraping/athete_profiles.ipynb` to produce `regular_season.csv`. This depends on step 1 and on `bigwest_roster.csv`.
 3. Rerun `season_best_replication.ipynb`.
 
+Rebuilding from the raw CSVs reproduces the committed processed data and every file in `notebooks/out/`. Figures may differ by a few pixels because fonts render differently across systems.
+
+### Data sources
+
+The pipeline starts from the committed raw files. The code that collected them is not part of this repository.
+
+- `data/raw/championship_raw.csv`: Big West Championship results, 2019–2026. Source: _TODO (site and date scraped)_.
+- `data/raw/regular_season_raw.csv`: regular-season marks for Big West athletes. Source: _TODO (site and date scraped)_.
+- `data/processed/bigwest_roster.csv`: athlete-by-year school and gender. Source: _TODO (how it was built)_.
+- `data/processed/meet_venues.csv`: indoor/outdoor venue per meet, labeled by hand.
+
 
 ## Known issues / TODO
-- **No requirements file:** consider adding `requirements.txt`
+- **Data sources:** fill in the TODOs under *Data sources* above.
