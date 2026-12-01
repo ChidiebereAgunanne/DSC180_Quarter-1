@@ -40,13 +40,11 @@ Averaged over 14 championships (7 seasons × men/women). Source: `notebooks/out/
 
 ## Contribution statement
 
-**Human contributions:** I chose the research question and approach, collected all raw data by scraping [TFRRS](https://www.tfrrs.org/) with [parse.bot](https://parse.bot/), and wrote the data-cleaning notebooks (`big_west_scraping.ipynb` and `athete_profiles.ipynb`), including the hand-verified list of bad marks. I also decided which methods, metrics and findings to report, and directed and reviewed the AI work described below.
+**Human:** We chose the research question and approach, scraped all raw data from [TFRRS](https://www.tfrrs.org/) with [parse.bot](https://parse.bot/), wrote the data-cleaning notebooks, and decided which methods, metrics and findings to report.
 
-**AI contributions:**
-- AI tools helped write code in the main analysis notebook, `season_best_replication.ipynb`.
-- AI tools helped draft and edit the README text.
-- AI created `data/processed/meet_venues.csv`, which labels each meet as indoor or outdoor, because venue type could not be scraped from TFRRS.
-- Claude Code checked that the project is reproducible by re-running every notebook and comparing the outputs with the committed ones. It also fixed a wrong output path in `athete_profiles.ipynb`, added `requirements.txt` and `run.py`, updated the replication and data-source sections of this README, and removed stray system files from git.
+**AI:** Claude helped write the main analysis notebook, created the indoor/outdoor meet labels in `meet_venues.csv`, and helped write and edit the report and this README. Claude Code verified that the results reproduce and added `requirements.txt` and `run.py`.
+
+See [`AI_USE.md`](AI_USE.md) for a categorized description of our prompts and how the AI-written code was tested.
 
 ## Repository structure
 
@@ -68,6 +66,7 @@ Averaged over 14 championships (7 seasons × men/women). Source: `notebooks/out/
 │   ├── season_best_replication.ipynb     # main analysis: season-best model + evaluation
 │   ├── out/                              # CSV outputs of the main analysis
 │   └── figures/                          # PNG figures of the main analysis
+├── AI_USE.md                             # how AI was used (prompt categories, testing)
 ├── requirements.txt                      # pinned Python dependencies
 └── run.py                                # runs the notebooks end to end (see How to replicate)
 ```
