@@ -40,11 +40,11 @@ Averaged over 14 championships (7 seasons × men/women). Source: `notebooks/out/
 
 ## Contribution statement
 
-**Human contributions:** I chose the research question and approach, collected all raw data by scraping [TFRRS](https://www.tfrrs.org/) with [parse.bot](https://parse.bot/), and wrote the data-cleaning notebooks (`big_west_scraping.ipynb` and `athete_profiles.ipynb`), including the hand-verified list of bad marks. I also decided which methods, metrics and findings to report, and directed and reviewed the AI work described below.
+**Human contributions:** We chose the research question and approach, collected all raw data by scraping [TFRRS](https://www.tfrrs.org/) with [parse.bot](https://parse.bot/), and wrote the data-cleaning notebooks (`big_west_scraping.ipynb` and `athete_profiles.ipynb`), including the hand-verified list of bad marks. We also decided which methods, metrics and findings to report, and directed and reviewed the AI work described below.
 
 **AI contributions:**
 - AI tools helped write code in the main analysis notebook, `season_best_replication.ipynb`.
-- AI tools helped draft and edit the README text.
+- AI helped us create this README by listing the repository's file paths, summarizing the major findings, and describing the purpose of each file.
 - AI created `data/processed/meet_venues.csv`, which labels each meet as indoor or outdoor, because venue type could not be scraped from TFRRS.
 - Claude Code checked that the project is reproducible by re-running every notebook and comparing the outputs with the committed ones. It also fixed a wrong output path in `athete_profiles.ipynb`, added `requirements.txt` and `run.py`, updated the replication and data-source sections of this README, and removed stray system files from git.
 
