@@ -51,13 +51,15 @@ Averaged over 14 championships (7 seasons × men/women). Source: `notebooks/out/
 │       ├── bigwest_roster.csv            # athlete_id, year, school, gender
 │       ├── regular_season.csv            # cleaned regular-season marks (2019+, Jan–May, pre-championship)
 │       └── meet_venues.csv               # hand-labeled indoor/outdoor venue per meet
-└── notebooks/
-    ├── data_scraping/
-    │   ├── big_west_scraping.ipynb       # cleans championship results -> bigwest_2019_2026_results.csv
-    │   └── athete_profiles.ipynb         # cleans regular-season marks -> regular_season.csv
-    ├── season_best_replication.ipynb     # main analysis: season-best model + evaluation
-    ├── out/                              # CSV outputs of the main analysis
-    └── figures/                          # PNG figures of the main analysis
+├── notebooks/
+│   ├── data_scraping/
+│   │   ├── big_west_scraping.ipynb       # cleans championship results -> bigwest_2019_2026_results.csv
+│   │   └── athete_profiles.ipynb         # cleans regular-season marks -> regular_season.csv
+│   ├── season_best_replication.ipynb     # main analysis: season-best model + evaluation
+│   ├── out/                              # CSV outputs of the main analysis
+│   └── figures/                          # PNG figures of the main analysis
+├── requirements.txt                      # pinned Python dependencies
+└── run.py                                # runs the notebooks end to end (see How to replicate)
 ```
 
 ### Data dictionary (main processed files)
@@ -124,22 +126,31 @@ Averaged over 14 championships (7 seasons × men/women). Source: `notebooks/out/
 ```bash
 git clone https://github.com/ChidiebereAgunanne/DSC180_Quarter-1.git
 cd DSC180_Quarter-1
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate        # macOS/Linux
+# .venv\Scripts\activate         # Windows
 pip install -r requirements.txt
 ```
 
 ### Reproduce the main results (recommended)
 
-The processed data is already committed, so the analysis can be rerun directly:
+The processed data is already committed, so the analysis can be rerun directly. From the repository root:
 
 ```bash
-cd notebooks
-jupyter notebook season_best_replication.ipynb   # Run All
+python run.py
 ```
 
-Run it from inside `notebooks/`, because paths are relative (`../data/processed/...`). It regenerates everything in `notebooks/out/` and `notebooks/figures/`.
+This runs `notebooks/season_best_replication.ipynb` from start to finish (about 30 seconds), saves the notebook with its outputs, and regenerates everything in `notebooks/out/` and `notebooks/figures/`. To run the notebook by hand instead, open it from inside `notebooks/` (its paths are relative, e.g. `../data/processed/...`) and use Run All.
 
 ### Rebuild the processed data (optional)
+
+To rebuild the processed data from `data/raw/` and then rerun the analysis, run from the repository root:
+
+```bash
+python run.py --all
+```
+
+This runs these notebooks in order:
 
 1. Run `notebooks/data_scraping/big_west_scraping.ipynb` to produce `bigwest_2019_2026_results.csv`.
 2. Run `notebooks/data_scraping/athete_profiles.ipynb` to produce `regular_season.csv`. This depends on step 1 and on `bigwest_roster.csv`.
