@@ -36,15 +36,15 @@ Averaged over 14 championships (7 seasons × men/women). Source: `notebooks/out/
 - Each year, entrants with no outdoor mark in their event score 31–103 points that the method cannot predict.
 - The results are robust. Removing wind-aided marks or adding indoor marks changes team-total error by less than half a point.
 
-**For recruiting:** the method is reliable enough to estimate a recruit's contribution at the team level. A recruit's points in a single event should be read as approximate, especially near 8th place.
+**For recruiting:** only recruits expected to add about as much as 10 pts (an event winner) can be identified with confidence at the team level. A recruit's points in a single event should be read as approximate, especially near 8th place, and are likely overstated more in throws, jumps and distance than in sprints and relays.
 
 ## Contribution statement
 
-**Human contributions:** We chose the research question and approach, collected all raw data by scraping [TFRRS](https://www.tfrrs.org/) with [parse.bot](https://parse.bot/), and wrote the data-cleaning notebooks (`big_west_scraping.ipynb` and `athete_profiles.ipynb`), including the hand-verified list of bad marks. We also decided which methods, metrics and findings to report, and directed and reviewed the AI work described below.
+**Human contributions:** I chose the research question and approach, collected all raw data by scraping [TFRRS](https://www.tfrrs.org/) with [parse.bot](https://parse.bot/), and wrote the data-cleaning notebooks (`big_west_scraping.ipynb` and `athete_profiles.ipynb`), including the hand-verified list of bad marks. I also decided which methods, metrics and findings to report, and directed and reviewed the AI work described below.
 
 **AI contributions:**
 - AI tools helped write code in the main analysis notebook, `season_best_replication.ipynb`.
-- AI helped us create this README by listing the repository's file paths, summarizing the major findings, and describing the purpose of each file.
+- AI tools helped draft and edit the README text.
 - AI created `data/processed/meet_venues.csv`, which labels each meet as indoor or outdoor, because venue type could not be scraped from TFRRS.
 - Claude Code checked that the project is reproducible by re-running every notebook and comparing the outputs with the committed ones. It also fixed a wrong output path in `athete_profiles.ipynb`, added `requirements.txt` and `run.py`, updated the replication and data-source sections of this README, and removed stray system files from git.
 
